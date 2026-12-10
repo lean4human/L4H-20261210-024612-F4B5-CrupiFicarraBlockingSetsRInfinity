@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024612-F4B5-CrupiFicarraBlockingSetsRInfinity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime power $q\\ge 5$, does $\\mathrm{PG}(2,q)$ contain a blocking set $B$ with the $r_\\infty$-property and $|B|>3(q-1)$?",
+          "title": "Blocking sets with the r∞-property above 3(q−1) (Crupi–Ficarra Open Question 5.2)",
+          "value": "The vertexless triangle gives size $3(q-1)$ in every order under consideration. The question asks whether the unique-tangent condition at one point allows a larger blocking set."
+        },
+        "zh": {
+          "statement": "对每个素数幂 $q\\ge 5$，经典射影平面 $\\mathrm{PG}(2,q)$ 中是否存在具有 $r_\\infty$ 性质且满足 $|B|>3(q-1)$ 的阻塞集 $B$？",
+          "title": "超过 3(q−1) 个点的 r∞ 性质阻塞集（Crupi–Ficarra 开放问题 5.2）",
+          "value": "去顶点三角形在题设各阶平面中都给出大小为 $3(q-1)$ 的阻塞集。此题询问只在某一点要求唯一切线时，能否获得更大的阻塞集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marilena Crupi",
+          "Antonino Ficarra"
+        ],
+        "locator": "arXiv:2507.05037v2, §5, Open Question 5.2, printed and PDF p. 12. Definition 2.1 and the tangent and secant terminology are on p. 4. Definition 3.1 is on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Crupi and Ficarra establish sizes from 2q through 3(q−1) in Theorem 3.12 and exclude sizes at most 2q−1 in Theorem 4.1. The pinned TrureTuring declaration proves that the maximum is q²−q+1, that it is attained, and that it exceeds 3(q−1) for every finite field in the question.",
+        "revision": "92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
+        "sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07"
+      },
+      "state": "preparing",
+      "target_digest": "19e41eb4cf3171b44de289ce820beb7ef19aa3b0ea727d26792971e6dbc77f71"
+    }
+  }
 }
