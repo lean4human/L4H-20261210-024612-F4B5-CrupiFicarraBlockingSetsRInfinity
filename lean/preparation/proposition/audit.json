@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime field of order 5 is included. Orders below 5 fall outside the implication premise.",
+      "clause": "field-order",
+      "conclusion": "Every eligible F must admit a set B satisfying both predicates and the strict cardinality inequality.",
+      "definitions": "Here q is the cardinality of F, and PG(2,q) is the plane of one-dimensional subspaces of F³ with dual homogeneous line coordinates.",
+      "dependencies": "The finite-field order theorem identifies the possible q, and projective-plane isomorphisms preserve incidence and set sizes.",
+      "hypotheses": "Field and Fintype give a finite field, and the numerical premise is the inclusive bound 5 ≤ Fintype.card F.",
+      "nonvacuity": "The prime field with five elements realizes the boundary, and finite fields of all prime-power orders realize the domain.",
+      "quantifiers": "For every finite field F of admissible order, the existential goal ranges over sets in its own projective plane.",
+      "scope_and_credit": "The order restriction comes from Open Question 5.2 on page 12, with the classical plane fixed in §2 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single incident point suffices for a line, including the distinguished tangent.",
+      "clause": "line-meeting",
+      "conclusion": "Every projective line has a nonempty intersection with the chosen point set B.",
+      "definitions": "The first conjunct of BlockingSet is the incidence requirement of Definition 2.1.",
+      "dependencies": "Mathlib projective incidence interprets p ∈ l, and Finset membership interprets p ∈ B.",
+      "hypotheses": "The projective line ranges over all homogeneous dual coordinates in the same plane as the points of B.",
+      "nonvacuity": "The empty point set cannot meet any line. A vertexless triangle supplies examples of the incidence property in the eligible orders.",
+      "quantifiers": "For each projective line l there must be some point p that belongs to B and lies on l.",
+      "scope_and_credit": "The blocking condition is the projective definition quoted by Crupi and Ficarra in Definition 2.1 on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A line with exactly one omitted point satisfies this clause. A fully included line violates it.",
+      "clause": "no-contained-line",
+      "conclusion": "The point set meets each line in a proper nonempty subset once the first conjunct is included.",
+      "definitions": "In classical point-set terms the negated universal says that each line has at least one point outside B.",
+      "dependencies": "Homogeneous incidence identifies the point set of each line. The target imposes both conjuncts from Definition 2.1.",
+      "hypotheses": "The clause applies to the same B and to all lines, alongside the separate line-meeting requirement.",
+      "nonvacuity": "The full point set fails this conjunct, and the vertexless triangle meets the two blocking conditions together.",
+      "quantifiers": "The second conjunct ranges over every line and denies that every point incident with that line belongs to B.",
+      "scope_and_credit": "Definition 2.1 treats inclusion-minimality separately. Question 5.2 asks for a blocking set with the stated geometric property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One qualifying point suffices, and several qualifying points would also satisfy the existential condition.",
+      "clause": "tangent-witness",
+      "conclusion": "The chosen point and line witness the tangent condition, with tangency and uniqueness established by the next two clauses.",
+      "definitions": "The witness t represents the line called r-infinity in Definition 3.1. Its incidence with p follows from TangentAt.",
+      "dependencies": "RInfinity supplies membership p ∈ B while TangentAt supplies the line incidence p ∈ t.",
+      "hypotheses": "B is a blocking set by the sibling conjunct in wishpool_target_prop, and the witness p must belong to B.",
+      "nonvacuity": "A point outside B cannot serve as a tangent witness. A vertexless triangle provides qualifying points in the admissible orders.",
+      "quantifiers": "For the chosen B the target existentially selects a member p and a projective line t through that point.",
+      "scope_and_credit": "Definition 3.1 ends by allowing the point to be unspecified. Definition 2.2 separately treats the every-point condition for semiovals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A line with zero common points cannot contain the selected member p. A second common point violates the equality condition.",
+      "clause": "singleton-intersection",
+      "conclusion": "The line t meets B in precisely the selected point p and therefore is a tangent at p.",
+      "definitions": "The conjunction of membership p ∈ B and TangentAt makes the intersection of B and t exactly the singleton {p}.",
+      "dependencies": "Singleton equality uses the membership binder in RInfinity together with both conditions in TangentAt.",
+      "hypotheses": "The outer witness gives p ∈ B, and the first conjunct of TangentAt gives p ∈ t.",
+      "nonvacuity": "The point p is an actual member of the intersection, so the universal equality is supported by a witness.",
+      "quantifiers": "For the selected point and line, every member x of B that lies on the line equals p.",
+      "scope_and_credit": "The line-intersection terminology is in §2 on page 4. Definition 3.1 on page 5 uses this sense of tangent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The line t is governed by the singleton clause. A secant with exactly two points of B meets this clause.",
+      "clause": "other-lines",
+      "conclusion": "All other lines through p are secants, so t is the unique tangent through the selected point.",
+      "definitions": "Because p already lies in B and on each such line, the extra point is exactly what makes the line a secant.",
+      "dependencies": "Projective incidence and point inequality express a second point, with the chosen p supplied by RInfinity.",
+      "hypotheses": "Both premises restrict the quantified line to a line through p distinct from the selected tangent t.",
+      "nonvacuity": "Projective planes in scope have q+1 lines through p and q other lines besides t, so the secant requirement has a nonempty range.",
+      "quantifiers": "Every line incident with p and distinct from t must admit a member x of B on that line with x ≠ p.",
+      "scope_and_credit": "The secant condition comes from Definition 3.1 on page 5 and uses the meaning of secant stated on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at 3(q−1) fails the strict size condition. At q=5 the threshold is 12 and the required cardinality is at least 13.",
+      "clause": "existence-and-size",
+      "conclusion": "Lean places 3(q−1) on the smaller side of the strict inequality, expressing the affirmative existence proposition.",
+      "definitions": "B.card counts distinct projective points, and it is the size k used in the paper.",
+      "dependencies": "The natural subtraction agrees with q−1 in the stated range. The earlier clauses provide both geometric predicates.",
+      "hypotheses": "The finite-field order obeys q ≥ 5 and the same B is subject to BlockingSet and RInfinity.",
+      "nonvacuity": "The paper provides the equality-size benchmark. The fixed upstream result supplies an attained size strictly larger throughout the domain.",
+      "quantifiers": "For each eligible order the goal has one existential set B, whose possibly order-dependent size is its cardinality.",
+      "scope_and_credit": "Open Question 5.2 on page 12 asks for some larger size. Page 3 separately poses the prescribed-size problem, and TrureTuring supplies attainment of the maximum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0baab6e57919afbb6b9c55eb54a804ea994f1a8cfa735d75a3a61ad2caa218a",
+  "repository": "lean4human/L4H-20261210-024612-F4B5-CrupiFicarraBlockingSetsRInfinity",
+  "reviewer_operation": "site-review-11TT8HNP0nz5yfYK9EdheE1-bxo3ym--Oosn68MR1-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover every obligation in page 12, Open Question 5.2, together with §2 and Definition 3.1. The seven source clauses cover the field and order, both projective blocking conditions, a point and tangent, the singleton intersection, secancy on all other incident lines, and an existential set above the strict threshold. The preceding paragraph fixes arbitrary q ≥ 5. The content and hypotheses agree in both locales, and the separate introductory questions concern the full size spectrum or blocking semiovals.",
+  "source_digest": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07",
+  "target_id": "proposition"
+}

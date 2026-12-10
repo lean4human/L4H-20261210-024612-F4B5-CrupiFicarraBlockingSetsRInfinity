@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime power $q\\ge 5$, does $\\mathrm{PG}(2,q)$",
+      "id": "field-order",
+      "lean_fragment": "∀ (F : Type*) [Field F] [Fintype F], 5 ≤ Fintype.card F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A blocking set $B$ meets every line and contains no whole line.",
+      "id": "line-meeting",
+      "lean_fragment": "(∀ l : ℙ F (Fin 3 → F), ∃ p ∈ B, p ∈ l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A blocking set $B$ meets every line and contains no whole line.",
+      "id": "no-contained-line",
+      "lean_fragment": "(∀ l : ℙ F (Fin 3 → F), ¬ ∀ p : ℙ F (Fin 3 → F), p ∈ l → p ∈ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are a point $P\\in B$ and a line $r_\\infty$ through $P$",
+      "id": "tangent-witness",
+      "lean_fragment": "∃ p ∈ B, ∃ t : ℙ F (Fin 3 → F), CrupiFicarra52Target.TangentAt B p t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a line $r_\\infty$ through $P$ such that $B\\cap r_\\infty=\\{P\\}$",
+      "id": "singleton-intersection",
+      "lean_fragment": "p ∈ l ∧ ∀ x ∈ B, x ∈ l → x = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every other line through $P$ contains a second point of $B$",
+      "id": "other-lines",
+      "lean_fragment": "∀ l : ℙ F (Fin 3 → F), p ∈ l → l ≠ t → ∃ x ∈ B, x ∈ l ∧ x ≠ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contain a blocking set $B$ with the $r_\\infty$-property and $|B|>3(q-1)$",
+      "id": "existence-and-size",
+      "lean_fragment": "∃ B : Finset (ℙ F (Fin 3 → F)),\n      CrupiFicarra52Target.BlockingSet B ∧ CrupiFicarra52Target.RInfinity B ∧\n        3 * (Fintype.card F - 1) < B.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses existence of a larger blocking set in the classical plane over every eligible finite field, with projective incidence and the unique tangent encoded explicitly.",
+      "credit": "Marilena Crupi and Antonino Ficarra pose Open Question 5.2 in arXiv:2507.05037v2. The fixed TrureTuring declaration supplies the affirmative answer through attainment of the greatest size.",
+      "motivation": "A vertexless triangle gives a blocking set of size 3(q−1) with a unique tangent through each of its points. The question asks whether requiring a unique tangent at a single point permits a larger size.",
+      "statement": "For every prime power $q\\ge 5$, does $\\mathrm{PG}(2,q)$ contain a blocking set $B$ with the $r_\\infty$-property and $|B|>3(q-1)$?",
+      "title": "Blocking sets with the r∞-property above 3(q−1) (Crupi–Ficarra Open Question 5.2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在每个合格有限域的经典射影平面中要求一个点集，并将阻塞条件、一点处的唯一切线和严格大小界写成显式谓词。",
+      "credit": "Marilena Crupi 与 Antonino Ficarra 在 arXiv:2507.05037v2 提出开放问题 5.2。固定的 TrureTuring 声明证明最大值可达且超过阈值，给出肯定答案。",
+      "motivation": "去顶点三角形给出大小为 3(q−1) 的阻塞半卵形。开放问题 5.2 问，只要求阻塞集有一点具备唯一切线时，能否得到更多点。",
+      "statement": "对每个素数幂 $q\\ge 5$，经典射影平面 $\\mathrm{PG}(2,q)$ 中是否存在具有 $r_\\infty$ 性质且满足 $|B|>3(q-1)$ 的阻塞集 $B$？",
+      "title": "超过 3(q−1) 个点的 r∞ 性质阻塞集（Crupi–Ficarra 开放问题 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024612-F4B5-CrupiFicarraBlockingSetsRInfinity",
+  "review_scope": {
+    "boundary_cases": "Order 5 satisfies the inclusive lower bound, while order 4 is discussed separately in Example 5.1. Size 3(q−1) itself is excluded by the strict inequality.",
+    "correspondence": {
+      "conclusion": "For every eligible finite field, some finite point set satisfies both geometric predicates and has cardinality strictly greater than 3(q−1).",
+      "correspondence": "Field cardinality supplies q, Finset.card supplies k, and homogeneous projective incidence supplies the membership relation for the two geometric predicates.",
+      "definitions": "Definition 2.1 on page 4 supplies both projective blocking clauses. Definition 3.1 on page 5 supplies an existential point with a unique tangent and a secant on every other incident line.",
+      "hypotheses": "The plane is classical over a finite field whose cardinality q is at least five, and the point and tangent witnesses belong to that same plane.",
+      "reviewer": "site-review-11TT8HNP0nz5yfYK9EdheE1-bxo3ym--Oosn68MR1-Y",
+      "scope": "The frozen proposition follows the unqualified projective blocking definition and the existential large-size question on page 12. The spectrum, inclusion-minimality and the semioval question have their own source locations.",
+      "source_statement": "Open Question 5.2 in §5 on page 12 asks for a blocking set with the r-infinity property and size k > 3(q−1), after fixing an arbitrary order q ≥ 5."
+    },
+    "dependencies": "Target.lean imports Mathlib for homogeneous projectivization and incidence. The prior solution is cited separately and its theorem is used only in Solution.lean.",
+    "domains": "The domain is the classical plane of dimension two over each field F with Field F and Fintype F. Lines use homogeneous coefficient triples up to scalar, and B is a finite set of homogeneous projective points.",
+    "nonvacuity": "The field of order 5 satisfies the order premise. The vertexless triangle realizes the geometric predicates at the threshold, and the fixed prior solution attains a larger size for each eligible order.",
+    "preparer": "site-publication-92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
+    "reviewer": "site-review-11TT8HNP0nz5yfYK9EdheE1-bxo3ym--Oosn68MR1-Y",
+    "source_sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07",
+    "target_digest": "19e41eb4cf3171b44de289ce820beb7ef19aa3b0ea727d26792971e6dbc77f71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marilena Crupi",
+      "Antonino Ficarra"
+    ],
+    "locator": "arXiv:2507.05037v2, §5, Open Question 5.2, printed and PDF p. 12. Definition 2.1 and the tangent and secant terminology are on p. 4. Definition 3.1 is on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Crupi and Ficarra establish sizes from 2q through 3(q−1) in Theorem 3.12 and exclude sizes at most 2q−1 in Theorem 4.1. The pinned TrureTuring declaration proves that the maximum is q²−q+1, that it is attained, and that it exceeds 3(q−1) for every finite field in the question.",
+    "revision": "92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
+    "sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07"
+  },
+  "source_digest": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07",
+  "sources": {
+    "README.md": {
+      "sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped LinearAlgebra.Projectivization\nopen Configuration Projectivization\n\ndef CrupiFicarra52Target.BlockingSet {F : Type*} [Field F]\n    (B : Finset (ℙ F (Fin 3 → F))) : Prop :=\n  (∀ l : ℙ F (Fin 3 → F), ∃ p ∈ B, p ∈ l) ∧\n  (∀ l : ℙ F (Fin 3 → F), ¬ ∀ p : ℙ F (Fin 3 → F), p ∈ l → p ∈ B)\n\ndef CrupiFicarra52Target.TangentAt {F : Type*} [Field F]\n    (B : Finset (ℙ F (Fin 3 → F))) (p l : ℙ F (Fin 3 → F)) : Prop :=\n  p ∈ l ∧ ∀ x ∈ B, x ∈ l → x = p\n\ndef CrupiFicarra52Target.RInfinity {F : Type*} [Field F]\n    (B : Finset (ℙ F (Fin 3 → F))) : Prop :=\n  ∃ p ∈ B, ∃ t : ℙ F (Fin 3 → F), CrupiFicarra52Target.TangentAt B p t ∧\n    ∀ l : ℙ F (Fin 3 → F), p ∈ l → l ≠ t → ∃ x ∈ B, x ∈ l ∧ x ≠ p\n\n/-- Crupi–Ficarra, Open Question 5.2, arXiv:2507.05037v2, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [Fintype F], 5 ≤ Fintype.card F →\n    ∃ B : Finset (ℙ F (Fin 3 → F)),\n      CrupiFicarra52Target.BlockingSet B ∧ CrupiFicarra52Target.RInfinity B ∧\n        3 * (Fintype.card F - 1) < B.card\n",
+    "state": "preparing",
+    "target_digest": "19e41eb4cf3171b44de289ce820beb7ef19aa3b0ea727d26792971e6dbc77f71"
+  },
+  "target_id": "proposition"
+}
