@@ -24,6 +24,30 @@
           "value": "去顶点三角形在题设各阶平面中都给出大小为 $3(q-1)$ 的阻塞集。此题询问只在某一点要求唯一切线时，能否获得更大的阻塞集。"
         }
       },
+      "review": {
+        "boundary_cases": "Order 5 satisfies the inclusive lower bound, while order 4 is discussed separately in Example 5.1. Size 3(q−1) itself is excluded by the strict inequality.",
+        "correspondence": {
+          "conclusion": "For every eligible finite field, some finite point set satisfies both geometric predicates and has cardinality strictly greater than 3(q−1).",
+          "correspondence": "Field cardinality supplies q, Finset.card supplies k, and homogeneous projective incidence supplies the membership relation for the two geometric predicates.",
+          "definitions": "Definition 2.1 on page 4 supplies both projective blocking clauses. Definition 3.1 on page 5 supplies an existential point with a unique tangent and a secant on every other incident line.",
+          "hypotheses": "The plane is classical over a finite field whose cardinality q is at least five, and the point and tangent witnesses belong to that same plane.",
+          "reviewer": "site-review-11TT8HNP0nz5yfYK9EdheE1-bxo3ym--Oosn68MR1-Y",
+          "scope": "The frozen proposition follows the unqualified projective blocking definition and the existential large-size question on page 12. The spectrum, inclusion-minimality and the semioval question have their own source locations.",
+          "source_statement": "Open Question 5.2 in §5 on page 12 asks for a blocking set with the r-infinity property and size k > 3(q−1), after fixing an arbitrary order q ≥ 5."
+        },
+        "dependencies": "Target.lean imports Mathlib for homogeneous projectivization and incidence. The prior solution is cited separately and its theorem is used only in Solution.lean.",
+        "domains": "The domain is the classical plane of dimension two over each field F with Field F and Fintype F. Lines use homogeneous coefficient triples up to scalar, and B is a finite set of homogeneous projective points.",
+        "evidence": {
+          "audit_sha256": "66fe43d2997b828b18b0f0d7c23e1a40a294e515f52de651e76f1a9ef645a0f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0baab6e57919afbb6b9c55eb54a804ea994f1a8cfa735d75a3a61ad2caa218a"
+        },
+        "nonvacuity": "The field of order 5 satisfies the order premise. The vertexless triangle realizes the geometric predicates at the threshold, and the fixed prior solution attains a larger size for each eligible order.",
+        "preparer": "site-publication-92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
+        "reviewer": "site-review-11TT8HNP0nz5yfYK9EdheE1-bxo3ym--Oosn68MR1-Y",
+        "source_sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07",
+        "target_digest": "19e41eb4cf3171b44de289ce820beb7ef19aa3b0ea727d26792971e6dbc77f71"
+      },
       "source": {
         "authors": [
           "Marilena Crupi",
@@ -35,7 +59,7 @@
         "revision": "92d44a3e3c4fa685011ef1c27e94f6eea912a63f",
         "sha256": "1e50306763ac313bcb8550ff66f6169413f615a5919ad9b17e3c57f0a744ab07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19e41eb4cf3171b44de289ce820beb7ef19aa3b0ea727d26792971e6dbc77f71"
     }
   }
